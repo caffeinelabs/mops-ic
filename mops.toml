@@ -1,6 +1,6 @@
 [package]
 name = "ic"
-version = "6.0.0"
+version = "6.1.0"
 description = "IC management canister interface (aaaaa-aa)"
 repository = "https://github.com/caffeinelabs/mops-ic"
 keywords = ["ic", "types", "interface", "http"]

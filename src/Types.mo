@@ -131,6 +131,7 @@ module {
       environment_variables_hash : ?Blob;
     };
     #code_deployment : {
+      args_hash : ?Blob;
       mode : { #reinstall; #upgrade; #install };
       module_hash : Blob;
     };
