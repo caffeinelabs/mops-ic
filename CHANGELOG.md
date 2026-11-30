@@ -1,3 +1,15 @@
+## 6.1.0
+
+`canister_info` now returns the SHA-256 hash of the argument a code deployment passed to `canister_init` or `canister_post_upgrade` (interface spec 0.71.0).
+
+### Additive changes
+
+- `IC.ChangeDetails.#code_deployment` gains `args_hash : ?Blob`, the SHA-256 hash of the `arg` of `install_code` and `install_chunked_code`. It is `null` for deployments recorded before the system started recording it. Spec 0.71.0, [dfinity/developer-docs#449](https://github.com/dfinity/developer-docs/pull/449) ([dfinity/ic#12077](https://github.com/dfinity/ic/pull/12077)). Reading `module_hash` from history is unchanged. A record literal that builds `#code_deployment` must name `args_hash`.
+
+### Housekeeping
+
+- Refreshed `did/ic.did` from `dfinity/developer-docs` main (spec 0.71.0).
+
 ## 6.0.0
 
 HTTPS outcalls move to pricing version `2` ("pay-as-you-go"), which charges for the resources a call consumes rather than for `max_response_bytes`. Costs come from `Prim.costHttpRequestV2` (`ic0.cost_http_request_v2`), so this release requires `moc` 2.1.0.
